@@ -8,6 +8,10 @@ Abre `index.html` en un navegador. El sitio es estático y funciona sin instalar
 
 Para alojarlo en GitHub Pages, usa la rama `main` y la carpeta raíz como fuente en la configuración del repositorio.
 
+## Plan de siete días
+
+El plan del sitio combina consejos de oración, lectura bíblica, amistad, honestidad, servicio y vida diaria. Lee uno por día, pon en práctica su acción y marca tu avance. Cada consejo tiene un botón para copiar su enlace directo.
+
 ## Los 100 consejos
 
 ### Identidad y propósito
