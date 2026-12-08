@@ -11,6 +11,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);font:1rem/1.55 system-ui,sans-serif;color:var(--ink)}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;line-height:1.12}button,input,select{font:inherit}button,select{cursor:pointer}a{color:inherit}button,input,select{border:1px solid var(--line);border-radius:.55rem;padding:.65rem .8rem;color:var(--ink);background:white}button:hover{border-color:var(--blue)}:focus-visible{outline:3px solid #a36816;outline-offset:3px}.wrap{width:min(70rem,100% - 2rem);margin-inline:auto}.mast{color:white;background:#111d35;padding:1rem 0}.mast a{color:var(--gold);font-weight:650;text-underline-offset:.22em}.hero{background:radial-gradient(ellipse at 95% 12%,#405b86,transparent 60%),var(--navy);color:white;padding:clamp(2.75rem,8vw,6.5rem) 0}.hero-grid{display:grid;gap:2rem;grid-template-columns:1.5fr 1fr;align-items:center}.hero h1{font-size:clamp(2.8rem,7vw,5.6rem);letter-spacing:-.055em;max-width:13ch}.hero h1 span{color:var(--gold)}.hero p{margin-top:1rem;max-width:46ch;color:#e6edf9}.jump{display:inline-block;margin-top:1.5rem;background:var(--gold);color:#192743;padding:.75rem 1rem;border-radius:.55rem;text-decoration:none;font-weight:700}.daily{padding:clamp(1.2rem,4vw,2rem);border:1px solid #8494ae;border-radius:1rem;background:#182845}.daily h2{font-size:1rem;font-family:inherit;color:var(--gold);margin-bottom:.7rem}.daily h3{font-size:1.65rem}.daily p{margin:.65rem 0}.daily a{color:var(--gold);text-underline-offset:.2em}main{padding:2.5rem 0 4rem}.section-title{font-size:clamp(2rem,5vw,3.2rem)}.progress{color:var(--muted);margin:.7rem 0 1.4rem}.progress progress{display:block;width:min(22rem,100%);accent-color:var(--blue);margin-top:.4rem}.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:.75rem}.filters label{display:grid;gap:.3rem;font-weight:650;min-width:0}.filters input,.filters select{width:100%;font-weight:400}#status{margin:1rem 0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card{display:flex;flex-direction:column;gap:.7rem;padding:1.15rem;background:white;border:1px solid var(--line);border-radius:.8rem;scroll-margin-top:1rem}.card:target{outline:3px solid #a36816}.card h3{font-size:1.45rem}.topic{font-size:.84rem;font-weight:700;color:var(--blue)}.ref{margin-top:auto;color:var(--blue);font-weight:650;padding-top:.3rem}.actions{display:flex;flex-wrap:wrap;gap:.4rem}.actions button{font-size:.88rem;padding:.4rem .55rem}.actions button[aria-pressed=true]{background:#e2edfc;border-color:#8aa5cb;color:#163866}footer{background:#111d35;color:white;padding:1.25rem 0}footer a{color:var(--gold)}.save-note{margin:.75rem 0;color:#714416}
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:610px){.hero-grid,.filters,.cards{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero-grid{gap:1.5rem}.mast{padding:.75rem 0}}
+.week{margin-top:2.5rem;border:1px solid var(--line);border-radius:1rem;background:#edf2f9;padding:clamp(1rem,4vw,2rem)}.week h2{font-size:clamp(1.6rem,4vw,2.3rem)}.week p{margin-top:.5rem}.week ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.5rem 1.5rem;padding-left:1.6rem;margin-bottom:0}.week a{color:var(--blue);text-underline-offset:.2em}.share-status{min-height:1.55em;margin-bottom:.5rem;color:var(--blue)}.share-fallback{margin:.65rem 0;font-size:.9rem}.share-fallback input{width:100%;margin-top:.3rem}.share-fallback[hidden]{display:none}@media print{.mast,.hero,.week,.filters,.progress,.actions,.share-status,footer{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{break-inside:avoid}main{padding:0}}
 </style>
 </head>
 <body>
@@ -19,7 +20,8 @@
   <div class="wrap hero-grid">
     <div><h1 id="title"><span>100 consejos</span> cristianos para jóvenes</h1>
     <p>Reflexiones bíblicas y acciones concretas para seguir a Jesús en tu vida diaria.</p>
-    <a class="jump" href="#coleccion">Explorar los consejos</a></div>
+    <a class="jump" href="#coleccion">Explorar los consejos</a>
+    <p><a href="#plan">Seguir el plan de siete días</a></p></div>
     <aside class="daily" aria-labelledby="daily-label"><h2 id="daily-label">Consejo del día</h2><h3 id="daily-title"></h3><p id="daily-text"></p><a id="daily-link" href="#coleccion">Ver en la colección</a></aside>
   </div>
 </section>
@@ -33,7 +35,13 @@
     <label>Mostrar<select id="view"><option value="">Todos</option><option value="favorites">Favoritos</option><option value="read">Leídos</option><option value="unread">Por leer</option></select></label>
   </div>
   <p id="status" role="status"></p>
+  <p id="share-status" class="share-status" role="status" hidden></p>
   <div id="cards" class="cards"></div>
+  <section class="week" aria-labelledby="week-title" id="plan">
+    <h2 id="week-title">Plan de siete días</h2>
+    <p>Lee un consejo al día y pon en práctica su acción. Marca cada consejo como leído para seguir tu avance.</p>
+    <ol id="week-list"></ol>
+  </section>
   <noscript><p>Activa JavaScript para explorar la colección interactiva o consulta los 100 consejos en el README del repositorio.</p></noscript>
 </main>
 <footer><div class="wrap"><a href="https://www.youtube.com/@victoriaencristojesus-t1j">Victoria en Cristo Jesús</a></div></footer>
@@ -598,6 +606,7 @@ const search = get("search");
 const topic = get("topic");
 const view = get("view");
 const cards = get("cards");
+const weekIds = [11, 21, 31, 41, 71, 91, 100];
 const storageKey = "victoria-consejos-v1";
 let saved = {};
 try {
@@ -634,6 +643,46 @@ function actionButton(tip, key, label, pressed) {
   button.setAttribute("aria-label", label + " · " + tip.title);
   return button;
 }
+function tipHash(id) {
+  return "#consejo-" + id;
+}
+function tipLink(tip) {
+  const link = element("a", tip.title);
+  link.href = tipHash(tip.id);
+  return link;
+}
+for (const id of weekIds) {
+  const item = element("li", "");
+  item.append(tipLink(tips[id - 1]));
+  get("week-list").append(item);
+}
+get("week-list").addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (link && link.hash === location.hash) revealLinkedTip();
+});
+async function shareTip(button, id) {
+  const url = new URL(location.href);
+  url.hash = tipHash(id);
+  const status = get("share-status");
+  const card = get("consejo-" + id);
+  card.querySelector(".share-fallback")?.remove();
+  try {
+    await navigator.clipboard.writeText(url.href);
+    status.hidden = false;
+    status.textContent = "Enlace copiado: " + tips[id - 1].title;
+    button.textContent = "Enlace copiado";
+  } catch {
+    if (!card.isConnected) return;
+    const label = element("label", "Copia el enlace de este consejo", "share-fallback");
+    const input = element("input", "");
+    input.readOnly = true;
+    input.value = url.href;
+    label.append(input);
+    card.append(label);
+    input.select();
+    input.focus({preventScroll:true});
+  }
+}
 function createCard(tip) {
   const card = element("article", "", "card");
   card.id = "consejo-" + tip.id;
@@ -641,11 +690,17 @@ function createCard(tip) {
   const actions = element("div", "", "actions");
   actions.append(actionButton(tip, "favorites", "Favorito", favorites.has(tip.id)),
     actionButton(tip, "read", "Leído", read.has(tip.id)));
+  const share = element("button", "Copiar enlace");
+  share.type = "button";
+  share.setAttribute("aria-label", "Copiar enlace · " + tip.title);
+  share.addEventListener("click", () => shareTip(share, tip.id));
+  actions.append(share);
   card.append(element("p", tip.topic, "topic"), element("h3", tip.title),
     element("p", tip.action), element("p", tip.reference, "ref"), actions);
   return card;
 }
 function render() {
+  get("share-status").hidden = true;
   const terms = normalize(search.value).split(/\s+/).filter(Boolean);
   const matching = tips.filter(tip => {
     if (topic.value && tip.topic !== topic.value) return false;
@@ -681,7 +736,7 @@ const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()
 const daily = tips[day % tips.length];
 get("daily-title").textContent = daily.title;
 get("daily-text").textContent = daily.action + " · " + daily.reference;
-get("daily-link").href = "#consejo-" + daily.id;
+get("daily-link").href = tipHash(daily.id);
 function revealLinkedTip() {
   if (!/^#consejo-\d+$/.test(location.hash)) return;
   const target = location.hash.slice(1);
