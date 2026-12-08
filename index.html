@@ -12,21 +12,26 @@
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:610px){.hero-grid,.filters,.cards{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero-grid{gap:1.5rem}.mast{padding:.75rem 0}}
 .week{margin-top:2.5rem;border:1px solid var(--line);border-radius:1rem;background:#edf2f9;padding:clamp(1rem,4vw,2rem)}.week h2{font-size:clamp(1.6rem,4vw,2.3rem)}.week p{margin-top:.5rem}.week ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.5rem 1.5rem;padding-left:1.6rem;margin-bottom:0}.week a{color:var(--blue);text-underline-offset:.2em}.share-status{min-height:1.55em;margin-bottom:.5rem;color:var(--blue)}.share-fallback{margin:.65rem 0;font-size:.9rem}.share-fallback input{width:100%;margin-top:.3rem}.share-fallback[hidden]{display:none}@media print{.mast,.hero,.week,.filters,.progress,.actions,.share-status,footer{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{break-inside:avoid}main{padding:0}}
+:root{--paper:#fcfaf5;--ink:#1b2940;--line:#d7dfe9;--blue:#244779}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}.mast .brand{text-decoration:none}.mast .mast-link{color:#e6edf9;font-size:.88rem}.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 90% 0%,#44638d,transparent 60%),linear-gradient(135deg,#101c33,#263e64)}.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-radial-gradient(ellipse at 110% 27%,transparent 0 32px,#d1e4ff17 33px 34px,transparent 35px 58px);mask-image:linear-gradient(90deg,transparent 35%,#000)}.hero h1 span{display:block}.daily{border-color:#95afd375;box-shadow:0 1rem 3rem #0d192945}.hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem;margin-top:1.5rem}.hero-links .jump{margin:0}.hero-links a:not(.jump){text-underline-offset:.22em}.toolbar{background:white;border:1px solid var(--line);border-radius:1rem;padding:1rem}.toolbar .progress{margin:0 0 .85rem}.card{border-top:3px solid #94b1d6;box-shadow:0 .2rem .7rem #17274608}.card h3{max-width:25ch}.week{margin:1.5rem 0 0}.week ol{gap:.6rem 1.6rem}.week li{padding:.45rem .35rem}.week li::marker{color:var(--blue);font-weight:700}.week-day-status{display:block;color:var(--muted);font-size:.83rem}.week-day-status.done{color:#1d684d;font-weight:700}.week-summary{font-weight:650}.actions button{min-height:44px}.filter-reset{margin:.6rem 0 .2rem}.filter-reset[hidden]{display:none}
+@media(max-width:610px){.mast .wrap{gap:.6rem}.mast .brand{font-size:.93rem}.mast .mast-link{font-size:.82rem}.filters{gap:.55rem}.toolbar{padding:.85rem}.actions{gap:.55rem}.week ol{gap:.25rem}.hero::before{mask-image:linear-gradient(90deg,transparent,#000)}}
+@media print{.toolbar,.filter-reset{display:none!important}}
 </style>
 </head>
 <body>
-<header class="mast"><div class="wrap"><a href="https://www.youtube.com/@victoriaencristojesus-t1j">Victoria en Cristo Jesús</a></div></header>
+<header class="mast"><div class="wrap"><a class="brand" href="https://www.youtube.com/@victoriaencristojesus-t1j">Victoria en Cristo Jesús</a><a class="mast-link" href="#coleccion">Colección</a></div></header>
 <section class="hero" aria-labelledby="title">
   <div class="wrap hero-grid">
     <div><h1 id="title"><span>100 consejos</span> cristianos para jóvenes</h1>
     <p>Reflexiones bíblicas y acciones concretas para seguir a Jesús en tu vida diaria.</p>
-    <a class="jump" href="#coleccion">Explorar los consejos</a>
-    <p><a href="#plan">Seguir el plan de siete días</a></p></div>
+    <div class="hero-links"><a class="jump" href="#coleccion">Explorar los consejos</a>
+    <a href="#plan">Plan de siete días</a></div></div>
     <aside class="daily" aria-labelledby="daily-label"><h2 id="daily-label">Consejo del día</h2><h3 id="daily-title"></h3><p id="daily-text"></p><a id="daily-link" href="#coleccion">Ver en la colección</a></aside>
   </div>
 </section>
 <main class="wrap" id="coleccion">
   <h2 class="section-title">Explora la colección</h2>
+  <div class="toolbar">
   <div class="progress"><span id="progress-label"></span><progress id="progress" max="100" value="0" aria-labelledby="progress-label"></progress></div>
   <p id="save-note" class="save-note" role="status" hidden>El navegador no pudo guardar los cambios. Tu progreso se conservará durante esta visita.</p>
   <div class="filters">
@@ -34,12 +39,15 @@
     <label>Tema<select id="topic"><option value="">Todos los temas</option></select></label>
     <label>Mostrar<select id="view"><option value="">Todos</option><option value="favorites">Favoritos</option><option value="read">Leídos</option><option value="unread">Por leer</option></select></label>
   </div>
+  <button class="filter-reset" id="reset-filters" type="button" hidden>Limpiar filtros</button>
+  </div>
   <p id="status" role="status"></p>
   <p id="share-status" class="share-status" role="status" hidden></p>
   <div id="cards" class="cards"></div>
   <section class="week" aria-labelledby="week-title" id="plan">
     <h2 id="week-title">Plan de siete días</h2>
     <p>Lee un consejo al día y pon en práctica su acción. Marca cada consejo como leído para seguir tu avance.</p>
+    <p class="week-summary" id="week-summary"></p>
     <ol id="week-list"></ol>
   </section>
   <noscript><p>Activa JavaScript para explorar la colección interactiva o consulta los 100 consejos en el README del repositorio.</p></noscript>
@@ -651,9 +659,12 @@ function tipLink(tip) {
   link.href = tipHash(tip.id);
   return link;
 }
+const weekStatuses = new Map();
 for (const id of weekIds) {
   const item = element("li", "");
-  item.append(tipLink(tips[id - 1]));
+  const status = element("span", "", "week-day-status");
+  weekStatuses.set(id, status);
+  item.append(tipLink(tips[id - 1]), status);
   get("week-list").append(item);
 }
 get("week-list").addEventListener("click", event => {
@@ -711,11 +722,30 @@ function render() {
     return terms.every(term => text.includes(term));
   });
   cards.replaceChildren(...matching.map(createCard));
+  let weekRead = 0;
+  for (const [id, status] of weekStatuses) {
+    const completed = read.has(id);
+    status.textContent = completed ? "Leído" : "Por leer";
+    status.classList.toggle("done", completed);
+    if (completed) weekRead += 1;
+  }
+  get("week-summary").textContent = weekRead + " de " + weekIds.length + " lecturas completadas";
+  get("reset-filters").hidden = !search.value && !topic.value && !view.value;
   get("progress").value = read.size;
   get("progress-label").textContent = read.size + " de " + tips.length + " consejos leídos";
   get("status").textContent = matching.length === 0 ? "No hay consejos que coincidan con estos filtros." :
     matching.length === 1 ? "1 consejo" : matching.length + " consejos";
 }
+function resetFilters() {
+  search.value = "";
+  topic.value = "";
+  view.value = "";
+  render();
+}
+get("reset-filters").addEventListener("click", () => {
+  resetFilters();
+  search.focus();
+});
 search.addEventListener("input", render);
 topic.addEventListener("change", render);
 view.addEventListener("change", render);
@@ -741,10 +771,7 @@ function revealLinkedTip() {
   if (!/^#consejo-\d+$/.test(location.hash)) return;
   const target = location.hash.slice(1);
   if (!get(target)) {
-    search.value = "";
-    topic.value = "";
-    view.value = "";
-    render();
+    resetFilters();
   }
   const card = get(target);
   if (!card) return;
