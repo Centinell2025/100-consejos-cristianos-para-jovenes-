@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="100 consejos cristianos para jóvenes. Lee reflexiones prácticas con referencias bíblicas y guarda tus favoritas.">
+<meta name="theme-color" content="#172746">
+<title>100 consejos cristianos para jóvenes | Victoria en Cristo Jesús</title>
+<style>
+:root{color-scheme:light;--navy:#172746;--ink:#1d2d48;--muted:#4d5e75;--paper:#f8f7f3;--line:#d5dce5;--blue:#254778;--gold:#f4d28b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:1rem/1.55 system-ui,sans-serif;color:var(--ink)}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;line-height:1.12}button,input,select{font:inherit}button,select{cursor:pointer}a{color:inherit}button,input,select{border:1px solid var(--line);border-radius:.55rem;padding:.65rem .8rem;color:var(--ink);background:white}button:hover{border-color:var(--blue)}:focus-visible{outline:3px solid #a36816;outline-offset:3px}.wrap{width:min(70rem,100% - 2rem);margin-inline:auto}.mast{color:white;background:#111d35;padding:1rem 0}.mast a{color:var(--gold);font-weight:650;text-underline-offset:.22em}.hero{background:radial-gradient(ellipse at 95% 12%,#405b86,transparent 60%),var(--navy);color:white;padding:clamp(2.75rem,8vw,6.5rem) 0}.hero-grid{display:grid;gap:2rem;grid-template-columns:1.5fr 1fr;align-items:center}.hero h1{font-size:clamp(2.8rem,7vw,5.6rem);letter-spacing:-.055em;max-width:13ch}.hero h1 span{color:var(--gold)}.hero p{margin-top:1rem;max-width:46ch;color:#e6edf9}.jump{display:inline-block;margin-top:1.5rem;background:var(--gold);color:#192743;padding:.75rem 1rem;border-radius:.55rem;text-decoration:none;font-weight:700}.daily{padding:clamp(1.2rem,4vw,2rem);border:1px solid #8494ae;border-radius:1rem;background:#182845}.daily h2{font-size:1rem;font-family:inherit;color:var(--gold);margin-bottom:.7rem}.daily h3{font-size:1.65rem}.daily p{margin:.65rem 0}.daily a{color:var(--gold);text-underline-offset:.2em}main{padding:2.5rem 0 4rem}.section-title{font-size:clamp(2rem,5vw,3.2rem)}.progress{color:var(--muted);margin:.7rem 0 1.4rem}.progress progress{display:block;width:min(22rem,100%);accent-color:var(--blue);margin-top:.4rem}.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:.75rem}.filters label{display:grid;gap:.3rem;font-weight:650;min-width:0}.filters input,.filters select{width:100%;font-weight:400}#status{margin:1rem 0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card{display:flex;flex-direction:column;gap:.7rem;padding:1.15rem;background:white;border:1px solid var(--line);border-radius:.8rem;scroll-margin-top:1rem}.card:target{outline:3px solid #a36816}.card h3{font-size:1.45rem}.topic{font-size:.84rem;font-weight:700;color:var(--blue)}.ref{margin-top:auto;color:var(--blue);font-weight:650;padding-top:.3rem}.actions{display:flex;flex-wrap:wrap;gap:.4rem}.actions button{font-size:.88rem;padding:.4rem .55rem}.actions button[aria-pressed=true]{background:#e2edfc;border-color:#8aa5cb;color:#163866}footer{background:#111d35;color:white;padding:1.25rem 0}footer a{color:var(--gold)}.save-note{margin:.75rem 0;color:#714416}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:610px){.hero-grid,.filters,.cards{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero-grid{gap:1.5rem}.mast{padding:.75rem 0}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><a href="https://www.youtube.com/@victoriaencristojesus-t1j">Victoria en Cristo Jesús</a></div></header>
+<section class="hero" aria-labelledby="title">
+  <div class="wrap hero-grid">
+    <div><h1 id="title"><span>100 consejos</span> cristianos para jóvenes</h1>
+    <p>Reflexiones bíblicas y acciones concretas para seguir a Jesús en tu vida diaria.</p>
+    <a class="jump" href="#coleccion">Explorar los consejos</a></div>
+    <aside class="daily" aria-labelledby="daily-label"><h2 id="daily-label">Consejo del día</h2><h3 id="daily-title"></h3><p id="daily-text"></p><a id="daily-link" href="#coleccion">Ver en la colección</a></aside>
+  </div>
+</section>
+<main class="wrap" id="coleccion">
+  <h2 class="section-title">Explora la colección</h2>
+  <div class="progress"><span id="progress-label"></span><progress id="progress" max="100" value="0" aria-labelledby="progress-label"></progress></div>
+  <p id="save-note" class="save-note" role="status" hidden>El navegador no pudo guardar los cambios. Tu progreso se conservará durante esta visita.</p>
+  <div class="filters">
+    <label>Buscar<input id="search" type="search" placeholder="Tema, palabra o referencia bíblica"></label>
+    <label>Tema<select id="topic"><option value="">Todos los temas</option></select></label>
+    <label>Mostrar<select id="view"><option value="">Todos</option><option value="favorites">Favoritos</option><option value="read">Leídos</option><option value="unread">Por leer</option></select></label>
+  </div>
+  <p id="status" role="status"></p>
+  <div id="cards" class="cards"></div>
+  <noscript><p>Activa JavaScript para explorar la colección interactiva o consulta los 100 consejos en el README del repositorio.</p></noscript>
+</main>
+<footer><div class="wrap"><a href="https://www.youtube.com/@victoriaencristojesus-t1j">Victoria en Cristo Jesús</a></div></footer>
+<script>
+"use strict";
+const groups = [
+  [
+    "Identidad y propósito",
+    [
+      [
+        "Recuerda quién eres",
+        "Escribe tres fortalezas que Dios te ha dado y elige una para servir a alguien esta semana.",
+        "Efesios 2:10"
+      ],
+      [
+        "Tu valor va más allá de una nota",
+        "Cuando recibas una calificación, distingue lo que aprendiste de cómo te ves a ti mismo.",
+        "Salmo 139:13–14"
+      ],
+      [
+        "Pon tus dones al servicio",
+        "Ofrece una habilidad concreta a tu comunidad, como enseñar, organizar o escuchar.",
+        "1 Pedro 4:10"
+      ],
+      [
+        "Suelta la comparación",
+        "Limita por un día las cuentas que disparan comparaciones y agradece un avance propio.",
+        "Gálatas 6:4"
+      ],
+      [
+        "Da un paso con lo que tienes",
+        "Empieza una tarea pendiente usando los recursos disponibles y pide ayuda para el siguiente paso.",
+        "Éxodo 4:2"
+      ],
+      [
+        "Sé ejemplo desde hoy",
+        "Cumple un compromiso pequeño aunque nadie te lo recuerde.",
+        "1 Timoteo 4:12"
+      ],
+      [
+        "Aprende de la corrección",
+        "Pide a alguien de confianza una observación concreta y escúchala antes de contestar.",
+        "Proverbios 12:1"
+      ],
+      [
+        "Recuerda que puedes crecer",
+        "Cambia «siempre fallo» por una descripción precisa de lo que quieres practicar.",
+        "Filipenses 1:6"
+      ],
+      [
+        "Conoce tus motivaciones",
+        "Antes de aceptar un proyecto, escribe por qué deseas hacerlo y a quién puede beneficiar.",
+        "Proverbios 16:2"
+      ],
+      [
+        "Haz espacio para la vocación",
+        "Prueba este mes una actividad de servicio que nunca hayas hecho y anota lo que descubriste.",
+        "Romanos 12:6–8"
+      ]
+    ]
+  ],
+  [
+    "Oración y adoración",
+    [
+      [
+        "Empieza con una oración sencilla",
+        "Dedica dos minutos a contarle a Dios cómo llegas al día y qué necesitas.",
+        "Mateo 6:6"
+      ],
+      [
+        "Presenta tus preocupaciones",
+        "Nombra una preocupación en oración y escribe una acción que puedas tomar hoy.",
+        "Filipenses 4:6–7"
+      ],
+      [
+        "Ora por un amigo",
+        "Pregunta a un amigo cómo puedes orar por él y vuelve a preguntarle cómo está en unos días.",
+        "Santiago 5:16"
+      ],
+      [
+        "Adora entre semana",
+        "Escoge una alabanza y haz una pausa para prestar atención a lo que expresa sobre Jesús.",
+        "Colosenses 3:16"
+      ],
+      [
+        "Agradece algo específico",
+        "Antes de dormir, recuerda una ayuda concreta que recibiste y da gracias por ella.",
+        "1 Tesalonicenses 5:18"
+      ],
+      [
+        "Ora también en el dolor",
+        "Dile a Dios con tus propias palabras lo que duele, aunque todavía no sepas qué pedir.",
+        "Salmo 13"
+      ],
+      [
+        "Haz una pausa de silencio",
+        "Después de orar, permanece un minuto en silencio con un pasaje breve delante.",
+        "Salmo 46:10"
+      ],
+      [
+        "Recuerda a quienes sufren",
+        "Elige a una persona que atraviese una dificultad y combina la oración con una ayuda concreta.",
+        "Hebreos 13:3"
+      ],
+      [
+        "Pide sabiduría antes de responder",
+        "Antes de contestar un mensaje difícil, haz una pausa y pide sabiduría en oración.",
+        "Santiago 1:5"
+      ],
+      [
+        "Aprende del Padrenuestro",
+        "Lee despacio la oración de Jesús y usa una de sus peticiones como punto de partida.",
+        "Mateo 6:9–13"
+      ]
+    ]
+  ],
+  [
+    "Biblia y discernimiento",
+    [
+      [
+        "Lee un pasaje completo",
+        "Antes de compartir un versículo, lee los párrafos que lo rodean y explica la idea en tus palabras.",
+        "Hechos 17:11"
+      ],
+      [
+        "Lleva un diario de lectura",
+        "Anota una observación, una pregunta y una aplicación después de leer un texto bíblico.",
+        "Josué 1:8"
+      ],
+      [
+        "Pregunta cuando algo te confunda",
+        "Lleva un pasaje difícil a un grupo de estudio o a una persona madura en la fe.",
+        "Hechos 8:30–31"
+      ],
+      [
+        "Recuerda un versículo breve",
+        "Elige una referencia para esta semana y repásala durante una pausa en tu rutina.",
+        "Salmo 119:11"
+      ],
+      [
+        "Pon en práctica lo que lees",
+        "Escoge una acción que puedas hacer hoy a partir de tu lectura y dale una hora concreta.",
+        "Santiago 1:22"
+      ],
+      [
+        "Examina lo que escuchas",
+        "Cuando oigas una nueva enseñanza, revisa los pasajes citados antes de repetirla.",
+        "1 Tesalonicenses 5:21"
+      ],
+      [
+        "Lee un evangelio paso a paso",
+        "Lee una escena de Marcos cada día y pregunta qué muestra acerca de Jesús.",
+        "Marcos 1:1"
+      ],
+      [
+        "Aprende a distinguir consejo y presión",
+        "Cuando te pidan decidir deprisa, tómate tiempo para pensar y consultar a alguien de confianza.",
+        "Proverbios 15:22"
+      ],
+      [
+        "Estudia con otros",
+        "Acuerda con un amigo leer el mismo capítulo y comparar lo que cada uno observó.",
+        "Colosenses 3:16"
+      ],
+      [
+        "Busca fruto en tus decisiones",
+        "Antes de elegir, pregúntate cuál opción te ayuda a practicar paciencia, bondad y dominio propio.",
+        "Gálatas 5:22–23"
+      ]
+    ]
+  ],
+  [
+    "Amistad y relaciones",
+    [
+      [
+        "Escucha antes de aconsejar",
+        "Deja terminar a la otra persona y pregúntale si necesita ideas o compañía.",
+        "Santiago 1:19"
+      ],
+      [
+        "Elige amistades que te animen a crecer",
+        "Busca a una persona con quien puedas celebrar avances y hablar honestamente de tus errores.",
+        "Proverbios 13:20"
+      ],
+      [
+        "Detén el chisme",
+        "Si una conversación expone a alguien ausente, cambia el tema o invita a hablar directamente con esa persona.",
+        "Proverbios 16:28"
+      ],
+      [
+        "Pide perdón con claridad",
+        "Nombra tu acción, reconoce a quién afectó y propón cómo vas a reparar el daño.",
+        "Mateo 5:23–24"
+      ],
+      [
+        "Perdona sin abandonar tus límites",
+        "Ora por libertad del resentimiento y busca apoyo para mantener un límite si el daño continúa.",
+        "Efesios 4:31–32"
+      ],
+      [
+        "Cuida tu forma de corregir",
+        "Habla en privado, describe lo ocurrido y escucha la versión de la otra persona.",
+        "Gálatas 6:1"
+      ],
+      [
+        "Haz lugar para quien llega nuevo",
+        "Invita a alguien que está solo a sentarse contigo o a participar en tu grupo.",
+        "Romanos 15:7"
+      ],
+      [
+        "Sé confiable con lo que te cuentan",
+        "Pide permiso antes de compartir una historia ajena y busca ayuda adulta si alguien corre peligro.",
+        "Proverbios 11:13"
+      ],
+      [
+        "Aprende a decir no con respeto",
+        "Practica una respuesta breve para rechazar una invitación que contradice tus convicciones.",
+        "Mateo 5:37"
+      ],
+      [
+        "Honra la dignidad de quien te gusta",
+        "Pregunta por los límites de la otra persona y respeta su respuesta sin insistir.",
+        "Filipenses 2:4"
+      ]
+    ]
+  ],
+  [
+    "Carácter e integridad",
+    [
+      [
+        "Di la verdad aunque cueste",
+        "Corrige un dato que diste mal incluso si el error te beneficiaba.",
+        "Efesios 4:25"
+      ],
+      [
+        "Cumple lo que prometes",
+        "Revisa tus compromisos y avisa con tiempo cuando necesites renegociar uno.",
+        "Salmo 15:4"
+      ],
+      [
+        "Reconoce tus errores",
+        "Señala tu parte en un conflicto antes de hablar de lo que hizo la otra persona.",
+        "Mateo 7:3–5"
+      ],
+      [
+        "Cuida lo que haces en privado",
+        "Elige una regla personal que puedas sostener también cuando nadie te esté mirando.",
+        "Proverbios 10:9"
+      ],
+      [
+        "Practica el dominio propio",
+        "Identifica una situación que te irrita y ensaya una pausa antes de contestar.",
+        "Proverbios 16:32"
+      ],
+      [
+        "Usa palabras que edifiquen",
+        "Envía a alguien un mensaje que reconozca una acción buena y concreta.",
+        "Efesios 4:29"
+      ],
+      [
+        "Aprende a esperar",
+        "Pon por escrito una decisión que puedes revisar mañana y date ese tiempo.",
+        "Proverbios 19:2"
+      ],
+      [
+        "Sé justo en lo pequeño",
+        "Reparte las tareas de grupo de manera visible y comparte el mérito con quienes lo ganaron.",
+        "Miqueas 6:8"
+      ],
+      [
+        "Corrige una costumbre a la vez",
+        "Elige una conducta para cambiar y prepara una respuesta alternativa cuando aparezca el impulso.",
+        "Romanos 12:2"
+      ],
+      [
+        "Recibe ayuda con humildad",
+        "Pide orientación a alguien que domina una tarea que se te dificulta.",
+        "Proverbios 11:2"
+      ]
+    ]
+  ],
+  [
+    "Estudio, trabajo y decisiones",
+    [
+      [
+        "Estudia con intención",
+        "Dedica un bloque breve a la tarea más importante y guarda el teléfono durante ese tiempo.",
+        "Colosenses 3:23"
+      ],
+      [
+        "Entrega trabajo honesto",
+        "Cita las fuentes y distingue tu aporte de las ideas que recibiste de otros.",
+        "Proverbios 11:1"
+      ],
+      [
+        "Planifica antes de comprometerte",
+        "Anota cuánto tiempo, dinero y apoyo requiere una decisión antes de aceptarla.",
+        "Lucas 14:28"
+      ],
+      [
+        "Pide retroalimentación temprana",
+        "Muestra un borrador a alguien y pregunta qué parte necesita más claridad.",
+        "Proverbios 27:17"
+      ],
+      [
+        "Descansa con intención",
+        "Aparta en tu agenda un momento para comer en calma, caminar o compartir con tu familia.",
+        "Marcos 6:31"
+      ],
+      [
+        "Reconoce el trabajo de otros",
+        "Agradece por nombre la parte que cada persona aportó en un proyecto.",
+        "Romanos 12:10"
+      ],
+      [
+        "Administra tus recursos",
+        "Revisa tus gastos durante una semana y elige una cantidad realista para ahorrar o compartir.",
+        "Proverbios 21:5"
+      ],
+      [
+        "Decide con buenos consejos",
+        "Pide dos opiniones antes de tomar una decisión importante y anota dónde coinciden.",
+        "Proverbios 24:6"
+      ],
+      [
+        "Trabaja con constancia",
+        "Divide un objetivo grande en tres pasos y termina el primero esta semana.",
+        "Gálatas 6:9"
+      ],
+      [
+        "Reconsidera un plan con humildad",
+        "Si cambian tus circunstancias, revisa tus compromisos y ajusta el plan con serenidad.",
+        "Santiago 4:13–15"
+      ]
+    ]
+  ],
+  [
+    "Bienestar y hábitos digitales",
+    [
+      [
+        "Antes de publicar, verifica",
+        "Comprueba el origen de una noticia y decide si compartirla ayuda a alguien.",
+        "Proverbios 18:17"
+      ],
+      [
+        "Sal de una discusión que se calienta",
+        "Deja el teléfono unos minutos y vuelve solo cuando puedas responder con calma.",
+        "Proverbios 15:1"
+      ],
+      [
+        "Protege tu intimidad",
+        "Revisa qué datos personales pueden ver desconocidos en tus perfiles.",
+        "Proverbios 22:3"
+      ],
+      [
+        "Haz una pausa de las pantallas",
+        "Pon el móvil lejos de la cama y usa los últimos minutos del día para descansar u orar.",
+        "Salmo 4:8"
+      ],
+      [
+        "Pide apoyo cuando algo te supera",
+        "Habla con una persona adulta de confianza o un profesional si la angustia afecta tu vida diaria.",
+        "Gálatas 6:2"
+      ],
+      [
+        "Valora tu cuerpo en la rutina",
+        "Reserva tiempo para comer, descansar y moverte de una manera adecuada para ti.",
+        "1 Corintios 6:19–20"
+      ],
+      [
+        "Ordena lo que consumes",
+        "Elige qué contenido quieres ver de forma habitual y silencia una cuenta que te hace daño.",
+        "Filipenses 4:8"
+      ],
+      [
+        "Defiende sin amplificar la burla",
+        "Apoya en privado a quien recibe acoso y reporta el contenido ofensivo cuando corresponda.",
+        "Proverbios 31:8–9"
+      ],
+      [
+        "Recupera tiempo para conversar",
+        "Propón una comida sin teléfonos y haz una pregunta abierta a alguien de tu familia.",
+        "Romanos 12:15"
+      ],
+      [
+        "Responde con bondad también en línea",
+        "Antes de enviar un comentario, léelo como si lo dijeras cara a cara.",
+        "Colosenses 4:6"
+      ]
+    ]
+  ],
+  [
+    "Servicio y comunidad",
+    [
+      [
+        "Haz una tarea que nadie ve",
+        "Ayuda a preparar o limpiar un espacio compartido sin esperar reconocimiento.",
+        "Mateo 6:3–4"
+      ],
+      [
+        "Sirve con otros",
+        "Participa en una actividad concreta de tu congregación y pregunta cómo puedes ayudar.",
+        "Hebreos 10:24–25"
+      ],
+      [
+        "Visita o llama a alguien solo",
+        "Reserva una media hora para acompañar a alguien que suele quedarse fuera de tus planes.",
+        "Santiago 1:27"
+      ],
+      [
+        "Comparte algo que te costó aprender",
+        "Ofrece una breve sesión de repaso a quien se está iniciando en una habilidad que conoces.",
+        "2 Timoteo 2:2"
+      ],
+      [
+        "Da con libertad",
+        "Separa tiempo o recursos para una causa concreta de acuerdo con tus posibilidades.",
+        "2 Corintios 9:7"
+      ],
+      [
+        "Recibe bien a quienes llegan",
+        "Ofrece orientación a un visitante y preséntalo a alguien con intereses en común.",
+        "1 Pedro 4:9"
+      ],
+      [
+        "Haz una pregunta antes de ayudar",
+        "Consulta qué necesita la persona para que tu apoyo responda a su situación.",
+        "Marcos 10:51"
+      ],
+      [
+        "Sirve junto a otras generaciones",
+        "Pide a una persona mayor que te enseñe algo y ofrece una ayuda que ella necesite.",
+        "Tito 2:3–7"
+      ],
+      [
+        "Acompaña con continuidad",
+        "Si alguien atraviesa un duelo, vuelve a escribirle en unas semanas y ofrece una ayuda específica.",
+        "Romanos 12:15"
+      ],
+      [
+        "Celebra cuando a otros les va bien",
+        "Felicita sinceramente a alguien por un logro que tú también quisieras alcanzar.",
+        "Romanos 12:15"
+      ]
+    ]
+  ],
+  [
+    "Perseverancia y esperanza",
+    [
+      [
+        "Vuelve a empezar tras un tropiezo",
+        "Identifica qué salió mal y elige un paso pequeño para retomar tu compromiso.",
+        "Proverbios 24:16"
+      ],
+      [
+        "Dale tiempo a lo que estás sembrando",
+        "Evalúa tu progreso en semanas y reconoce un avance que al principio no veías.",
+        "Gálatas 6:9"
+      ],
+      [
+        "Comparte tu carga",
+        "Dile a una persona de confianza qué parte de tu semana te pesa y qué ayuda te serviría.",
+        "Eclesiastés 4:9–10"
+      ],
+      [
+        "Haz lugar al duelo",
+        "Date permiso para llorar y acepta la compañía de alguien que sepa escuchar.",
+        "Juan 11:33–35"
+      ],
+      [
+        "Espera con esperanza",
+        "Mientras llega una respuesta, escribe qué puedes hacer y qué necesitas entregar a Dios en oración.",
+        "Romanos 12:12"
+      ],
+      [
+        "Recuerda cómo fuiste sostenido",
+        "Anota una dificultad anterior y quién te acompañó durante ese tiempo.",
+        "Salmo 77:11–12"
+      ],
+      [
+        "Recibe descanso cuando estás cansado",
+        "Reduce una exigencia que puedas aplazar y reserva ese tiempo para recuperarte.",
+        "Mateo 11:28–30"
+      ],
+      [
+        "Camina sin tener todas las respuestas",
+        "Toma la próxima decisión que puedas asumir y revisa lo demás conforme tengas claridad.",
+        "Salmo 119:105"
+      ],
+      [
+        "Practica gratitud en un día difícil",
+        "Identifica un gesto recibido o un momento de alivio sin ocultar lo que duele.",
+        "Salmo 34:18"
+      ],
+      [
+        "Alienta a quien perdió el ánimo",
+        "Recuerda a esa persona un avance que viste en ella y ofrece acompañarla en su próximo paso.",
+        "1 Tesalonicenses 5:11"
+      ]
+    ]
+  ],
+  [
+    "Fe en la vida diaria",
+    [
+      [
+        "Pon a Jesús en el centro",
+        "Comienza la semana preguntándote cómo puedes seguir a Jesús en una responsabilidad concreta.",
+        "Lucas 9:23"
+      ],
+      [
+        "Vive tu fe con mansedumbre",
+        "Si alguien pregunta por tus creencias, cuenta tu experiencia y escucha su perspectiva con respeto.",
+        "1 Pedro 3:15"
+      ],
+      [
+        "Elige la paz cuando puedas",
+        "En un desacuerdo, busca un punto en común antes de defender tu posición.",
+        "Romanos 12:18"
+      ],
+      [
+        "Demuestra amor con hechos",
+        "Convierte una buena intención en una acción concreta con día y hora.",
+        "1 Juan 3:18"
+      ],
+      [
+        "Cuida la creación en lo cotidiano",
+        "Reduce un desperdicio habitual en casa y comparte con tu familia lo que aprendiste.",
+        "Génesis 2:15"
+      ],
+      [
+        "Practica generosidad con tu tiempo",
+        "Deja un espacio en tu agenda para ayudar a alguien sin exigir nada a cambio.",
+        "Lucas 6:35"
+      ],
+      [
+        "Lleva tu fe a tus planes",
+        "Ora antes de decidir un objetivo y conversa sobre cómo podría beneficiar a otros.",
+        "Proverbios 16:3"
+      ],
+      [
+        "Recuerda la gracia de Dios",
+        "Cuando falles, reconoce tu responsabilidad y vuelve a Dios en oración.",
+        "Efesios 2:8–9"
+      ],
+      [
+        "Haz una revisión semanal",
+        "Elige un día para repasar qué agradeces, qué puedes reparar y qué quieres practicar.",
+        "Lamentaciones 3:40"
+      ],
+      [
+        "Permanece cerca de Jesús",
+        "Cierra la colección eligiendo un consejo para practicar durante la próxima semana.",
+        "Juan 15:4–5"
+      ]
+    ]
+  ]
+];
+const tips = groups.flatMap(([topic, items]) => items.map(([title, action, reference]) => ({topic, title, action, reference})));
+tips.forEach((tip, index) => {tip.id = index + 1;});
+const get = id => document.getElementById(id);
+const search = get("search");
+const topic = get("topic");
+const view = get("view");
+const cards = get("cards");
+const storageKey = "victoria-consejos-v1";
+let saved = {};
+try {
+  saved = JSON.parse(localStorage.getItem(storageKey)) ?? {};
+} catch {
+  get("save-note").hidden = false;
+}
+const validIds = list => new Set(Array.isArray(list) ? list.filter(id => Number.isInteger(id) && id > 0 && id <= tips.length) : []);
+const favorites = validIds(saved.favorites);
+const read = validIds(saved.read);
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({favorites: [...favorites], read: [...read]}));
+  } catch {
+    get("save-note").hidden = false;
+  }
+}
+function normalize(value) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[–—]/g, "-").trim();
+}
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+for (const [name] of groups) topic.add(new Option(name, name));
+function actionButton(tip, key, label, pressed) {
+  const button = element("button", label);
+  button.type = "button";
+  button.dataset.action = key;
+  button.dataset.id = tip.id;
+  button.setAttribute("aria-pressed", pressed);
+  button.setAttribute("aria-label", label + " · " + tip.title);
+  return button;
+}
+function createCard(tip) {
+  const card = element("article", "", "card");
+  card.id = "consejo-" + tip.id;
+  card.tabIndex = -1;
+  const actions = element("div", "", "actions");
+  actions.append(actionButton(tip, "favorites", "Favorito", favorites.has(tip.id)),
+    actionButton(tip, "read", "Leído", read.has(tip.id)));
+  card.append(element("p", tip.topic, "topic"), element("h3", tip.title),
+    element("p", tip.action), element("p", tip.reference, "ref"), actions);
+  return card;
+}
+function render() {
+  const terms = normalize(search.value).split(/\s+/).filter(Boolean);
+  const matching = tips.filter(tip => {
+    if (topic.value && tip.topic !== topic.value) return false;
+    if (view.value === "favorites" && !favorites.has(tip.id)) return false;
+    if (view.value === "read" && !read.has(tip.id)) return false;
+    if (view.value === "unread" && read.has(tip.id)) return false;
+    const text = normalize([tip.title, tip.action, tip.reference, tip.topic].join(" "));
+    return terms.every(term => text.includes(term));
+  });
+  cards.replaceChildren(...matching.map(createCard));
+  get("progress").value = read.size;
+  get("progress-label").textContent = read.size + " de " + tips.length + " consejos leídos";
+  get("status").textContent = matching.length === 0 ? "No hay consejos que coincidan con estos filtros." :
+    matching.length === 1 ? "1 consejo" : matching.length + " consejos";
+}
+search.addEventListener("input", render);
+topic.addEventListener("change", render);
+view.addEventListener("change", render);
+cards.addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const id = Number(button.dataset.id);
+  const items = button.dataset.action === "favorites" ? favorites : read;
+  if (items.has(id)) items.delete(id);
+  else items.add(id);
+  save();
+  render();
+  const replacement = get("consejo-" + id)?.querySelector("button[data-action=" + button.dataset.action + "]");
+  (replacement ?? cards.querySelector("button") ?? view).focus({preventScroll:true});
+});
+const now = new Date();
+const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+const daily = tips[day % tips.length];
+get("daily-title").textContent = daily.title;
+get("daily-text").textContent = daily.action + " · " + daily.reference;
+get("daily-link").href = "#consejo-" + daily.id;
+function revealLinkedTip() {
+  if (!/^#consejo-\d+$/.test(location.hash)) return;
+  const target = location.hash.slice(1);
+  if (!get(target)) {
+    search.value = "";
+    topic.value = "";
+    view.value = "";
+    render();
+  }
+  const card = get(target);
+  if (!card) return;
+  card.focus({preventScroll:true});
+  card.scrollIntoView({block:"nearest"});
+}
+get("daily-link").addEventListener("click", () => {
+  if (location.hash === get("daily-link").hash) revealLinkedTip();
+});
+window.addEventListener("hashchange", revealLinkedTip);
+render();
+revealLinkedTip();
+</script>
+</body>
+</html>
